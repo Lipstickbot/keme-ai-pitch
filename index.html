@@ -1332,6 +1332,53 @@ body.lite .p-wire--flow, body.lite .p-wire--agent-flow { animation: none; }
 .p-rev-who span { font-size: 19px; color: var(--ink-2); }
 .p-rev-who i { font-style: normal; font-size: 16px; color: #8b97aa; overflow-wrap: anywhere; }
 .p-contact b.p-url { font-size: 27px; white-space: nowrap; }
+
+/* ---------- market: Keme revenue line; finale url ---------- */
+.p07 .p-mrow { padding: 18px 28px; }
+.p07 .p-mkt { gap: 18px; top: 340px; }
+.p07 .p-mrow p { font-size: 22px; }
+.p07 .p-mrow .p-k10 { margin-top: 8px; font-size: 22px; color: var(--txt-d2); }
+.p07 .p-mrow .p-k10 b { color: #7fe9e1; font-weight: 600; }
+.s12-cta__txt b.s12-url { font-size: 40px; }
+
+/* ---------- market v3: realistic funnel + Keme revenue ---------- */
+.p07b .p-sub { font-size: 27px; margin-top: 16px; }
+.p-fun { position: absolute; left: 120px; top: 360px; width: 1040px; display: flex; flex-direction: column; gap: 26px; }
+.p-fun-row { display: flex; flex-direction: column; gap: 10px; }
+.p-fun-bar {
+  width: var(--w); height: 96px; border-radius: 20px; padding: 0 28px; display: flex; align-items: center; gap: 22px; overflow: hidden; white-space: nowrap;
+  background: linear-gradient(90deg, rgba(22,86,216,.55), rgba(22,86,216,.18)); border: 1px solid rgba(120,170,255,.35);
+}
+.p-fun-row:nth-child(2) .p-fun-bar { background: linear-gradient(90deg, rgba(34,140,230,.6), rgba(34,140,230,.2)); }
+.p-fun-row--som .p-fun-bar { background: linear-gradient(110deg, #1656d8, #22bfc4); border: 0; box-shadow: 0 0 50px -10px rgba(58,230,220,.55); }
+.p-fun-bar b { font-size: 30px; font-weight: 700; letter-spacing: .02em; color: #cfe0ff; }
+.p-fun-row--som .p-fun-bar b { color: #fff; }
+.p-fun-bar span { font-size: 23px; color: rgba(230,240,255,.9); }
+.p-fun-num { display: flex; align-items: baseline; gap: 16px; padding-left: 6px; }
+.p-fun-num b { font-size: 34px; font-weight: 600; letter-spacing: -.02em; }
+.p-fun-num span { font-size: 21px; color: var(--txt-d2); }
+.p-earn {
+  position: absolute; right: 120px; top: 360px; width: 580px; padding: 40px 40px 34px; border-radius: 30px;
+  background: radial-gradient(circle at 50% 0%, rgba(40,110,255,.38), rgba(10,26,58,.92) 70%);
+  border: 1px solid rgba(120,180,255,.5); box-shadow: 0 0 90px -15px rgba(40,120,255,.55);
+  display: flex; flex-direction: column; align-items: flex-start;
+}
+.p-earn-lbl { font-family: "JetBrains Mono", monospace; font-size: 17px; letter-spacing: .1em; text-transform: uppercase; color: #7fe9e1; }
+.p-earn-big { margin-top: 10px; font-size: 104px; font-weight: 600; letter-spacing: -.045em; line-height: 1;
+  background: linear-gradient(100deg, #fff 20%, #9fd0ff 60%, #3ae6dc); -webkit-background-clip: text; background-clip: text; color: transparent; }
+.p-earn-per { margin-top: 10px; font-size: 24px; color: var(--txt-d2); }
+.p-earn-calc { width: 100%; margin-top: 28px; padding-top: 20px; border-top: 1px solid rgba(160,196,255,.2); display: flex; flex-direction: column; gap: 10px; }
+.p-earn-calc div { display: flex; justify-content: space-between; align-items: baseline; font-size: 22px; }
+.p-earn-calc i { font-style: normal; color: var(--txt-d2); }
+.p-earn-calc b { font-size: 26px; font-weight: 600; }
+.p-earn-calc .is-dev b { color: #a9c8ff; }
+.p-earn-calc .is-keme { padding: 10px 14px; margin: 4px -14px 0; border-radius: 12px; background: rgba(58,230,220,.12); }
+.p-earn-calc .is-keme i, .p-earn-calc .is-keme b { color: #7fe9e1; }
+.p07b .p-note { bottom: 52px; font-size: 18px; color: var(--txt-d3); }
+
+.p07 .p-k10--big { margin-top: 12px; padding: 10px 16px; border-radius: 12px; background: rgba(58,230,220,.12); font-size: 24px; color: #cfe0ff; }
+.p07 .p-k10--big b { font-size: 30px; }
+.p07 .p-note { font-size: 18px; bottom: 44px; }
 </style>
 </head>
 <body>
@@ -3236,15 +3283,14 @@ KEME.scene({
 
       tl.fromTo('.s11-head .tag-plan', { opacity: 0 }, { opacity: 1, duration: 0.8 }, 0)
         .fromTo(title.words, { yPercent: 110 }, { yPercent: 0, duration: 1.1, stagger: 0.06, ease: 'expo.out' }, 0.15)
-        .fromTo('.s11-deep', { opacity: 0 }, { opacity: 1, duration: 2 }, 0)
-        .to(st, { a: 1, duration: 1.4, ease: 'power2.out' }, 0.6)
-        .fromTo(qa('.s11-lbl--a'), { opacity: 0, y: 10 }, { opacity: 1, y: 0, duration: 0.6, stagger: 0.12 }, 1.2);
-      api.step(tl);
-      let t = tl.duration();
-      tl.to(st, { b: 1, duration: 1.6, ease: 'power2.out' }, t)
-        .fromTo(qa('.s11-lbl--b'), { opacity: 0, scale: 0.8 }, { opacity: 1, scale: 1, duration: 0.6, stagger: 0.07, ease: 'back.out(1.6)' }, t + 0.5);
-      api.step(tl);
-      t = tl.duration();
+        .fromTo('.s11-deep', { opacity: 0 }, { opacity: 1, duration: 2 }, 0);
+      api.step(tl);   // one press after the title plays the whole infographic
+      const t9 = tl.duration();
+      tl.to(st, { a: 1, duration: 1.4, ease: 'power2.out' }, t9)
+        .fromTo(qa('.s11-lbl--a'), { opacity: 0, y: 10 }, { opacity: 1, y: 0, duration: 0.6, stagger: 0.12 }, t9 + 0.6)
+        .to(st, { b: 1, duration: 1.6, ease: 'power2.out' }, t9 + 1.4)
+        .fromTo(qa('.s11-lbl--b'), { opacity: 0, scale: 0.8 }, { opacity: 1, scale: 1, duration: 0.6, stagger: 0.07, ease: 'back.out(1.6)' }, t9 + 1.9);
+      let t = t9 + 3.0;
       // camera pulls back — space expands
       tl.to(st, { c: 1, duration: 1.8, ease: 'power2.out' }, t)
         .to(st, { d: 1, duration: 3.2, ease: 'power1.inOut' }, t + 0.6)
@@ -3280,13 +3326,13 @@ window.KEME_PITCH = {
   team: [
     { name: 'Ayaulym Abdimanap', achievement: 'AI-generalist в IT-компании', photo: KEME_PHOTOS.ayaulym },
     { name: 'Ortay Nuraly', achievement: 'ML Engineer', photo: KEME_PHOTOS.nuraly },
-    { name: 'Alibi Gabduakhit', achievement: 'Robotics engineer, Призер IT-Fest 2025', photo: KEME_PHOTOS.alibi },
+    { name: 'Alibi Gabduakhit', achievement: 'AI Engineer', photo: KEME_PHOTOS.alibi },
   ],
   market: {
-    tam: '~882 млрд ₸',
-    sam: '~135 млрд ₸',
+    tam: '~594 млрд ₸',
+    sam: '~81 млрд ₸',
     som: '~9 млрд ₸',
-    source: 'Бюро национальной статистики РК (юрлица на 01.10.2026), Kapital.kz / КГД (субъекты МСП, 2026); расчёт команды',
+    source: 'МСП — Бюро национальной статистики РК, действующие субъекты на 01.10.2026; 13,7% — доля трудоспособного населения Казахстана, использующего генеративный ИИ (2-е полугодие 2025); для сравнения, по БНС в 2025 году ИИ уже применяли 3,4% отчитавшихся предприятий. Расчёт команды',
   },
   commission: '10 %',
   custdev: '', // например: '12 интервью с МСБ · 5 разработчиков готовы опубликовать агента'
@@ -3385,14 +3431,14 @@ window.KEME_PITCH = {
     id: 'market-size', cls: 'p07', title: 'Рынок', theme: 'dark', transition: 'dolly', mark: null,
     bg: '<div class="p-bg-dark"></div>',
     html: `
-      <header class="p-head"><h2 class="p-title">Рынок, измеренный в подписках</h2><p class="p-sub" data-in>Оценка «снизу вверх»: один агент на бизнес по 25 000 ₸ в месяц (300 000 ₸ в год)</p></header>
+      <header class="p-head"><h2 class="p-title">Рынок и наш реальный доход</h2><p class="p-sub" data-in>Считаем не весь бизнес, а только тех, кто готов к ИИ. 1 агент = 25 000 ₸ в месяц (300 000 ₸ в год).</p></header>
       <div class="p-rings" data-in><i></i><i></i><i></i><b>TAM</b><b>SAM</b><b>SOM</b></div>
       <div class="p-mkt">
-        <div class="p-mrow" data-in><b>TAM</b><div><div class="p-mval">${fill(D.market.tam, 'объём, ₸ / $')}</div><p>Весь бизнес Казахстана: 2,94 млн субъектов × 300 000 ₸ в год</p></div></div>
-        <div class="p-mrow" data-in><b>SAM</b><div><div class="p-mval">${fill(D.market.sam, 'объём, ₸ / $')}</div><p>Действующие юрлица — реальные покупатели платного агента: 451 479 × 300 000 ₸</p></div></div>
-        <div class="p-mrow" data-in><b>SOM</b><div><div class="p-mval">${fill(D.market.som, 'объём, ₸ / $')}</div><p>Цель на 3-й год: 30 000 активных подписок (~7% SAM) → <b class="p-hl">900 млн ₸</b> годового дохода Keme AI</p></div></div>
+        <div class="p-mrow" data-in><b>TAM</b><div><div class="p-mval">${fill(D.market.tam, 'объём, ₸ / $')}</div><p>Все действующие МСП Казахстана: 1 978 975 бизнесов × 300 000&nbsp;₸</p><p class="p-k10">Доход Keme AI (10%): <b>~59 млрд ₸ в год</b></p></div></div>
+        <div class="p-mrow" data-in><b>SAM</b><div><div class="p-mval">${fill(D.market.sam, 'объём, ₸ / $')}</div><p>Готовы к ИИ — 13,7%: ~271 000 бизнесов × 300 000&nbsp;₸</p><p class="p-k10">Доход Keme AI (10%): <b>~8,1 млрд ₸ в год</b></p></div></div>
+        <div class="p-mrow" data-in><b>SOM</b><div><div class="p-mval">${fill(D.market.som, 'объём, ₸ / $')}</div><p>Наши клиенты за 3 года: 30 000 подписок (~11% SAM) × 300 000&nbsp;₸</p><p class="p-k10 p-k10--big">Доход Keme AI (10%): <b>900 млн ₸ в год</b> · 75 млн ₸ в месяц</p></div></div>
       </div>
-      <p class="p-note" data-in>Источник: ${fill(D.market.source, 'указать источник и год')}. Выход в Узбекистан и Кыргызстан в расчёт не включён.</p>`,
+      <p class="p-note" data-in>Источники: ${fill(D.market.source, 'указать источник и год')}.</p>`,
     build(api, tl) { enter(api, tl); },
   });
 
@@ -3564,7 +3610,7 @@ window.KEME_PITCH = {
         <thead><tr data-in><th>Цели (не прогноз)</th><th>Агенты</th><th>Активные подписки</th><th>Объём в месяц</th><th>Доход Keme AI в месяц</th></tr></thead>
         <tbody>${PLAN.map((r) => `<tr data-in><td>${r[4]}</td><td>${r[1]}</td><td>${r[0]}</td><td>${r[2]}</td><td><b>${r[3]}</b></td></tr>`).join('')}</tbody>
       </table>
-      <p class="p-note" data-in>Средняя подписка 25 000 ₸. 30 000 подписок — это ~1% бизнеса Казахстана с одним агентом. Посевные инвестиции дают 18–24 месяца, пока объём и новые потоки дохода не выведут компанию в прибыль.</p>`,
+      <p class="p-note" data-in>Средняя подписка 25 000 ₸. 30 000 подписок — это ~1,5% действующих МСП Казахстана. Посевные инвестиции дают 18–24 месяца, пока объём и новые потоки дохода не выведут компанию в прибыль.</p>`,
     build(api, tl) { enter(api, tl); },
   });
 
@@ -3597,6 +3643,44 @@ window.KEME_PITCH = {
     build(api, tl) { enter(api, tl); },
   });
 
+  /* ------------------------------------------------------------ 12 Finale (из lipstickbot.github.io/keme-ai) */
+  K.scene({
+    id: 'finale', cls: 's12', title: 'Keme AI', theme: 'dark', transition: 'fade',
+    mark: { x: 960, y: 318, s: 250 },
+    bg: '<div class="s1-spot s12-spot"></div><div class="s1-horizon s12-horizon"></div>',
+    html: `
+    <div class="s1-rings s12-rings"><i></i><i></i><i></i></div>
+    <h2 class="s12-word"><span class="s12-keme">Keme</span><span class="s12-ai">AI</span></h2>
+    <p class="s12-tag"><span class="s12-t s12-t1">Разработчики создают.</span><span class="s12-t s12-t2">Бизнес автоматизирует.</span><span class="s12-t s12-t3">Keme AI соединяет.</span></p>
+    <div class="s12-cta">
+      <div class="s12-qr" aria-label="QR-код каталога Keme AI"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 33 33" shape-rendering="crispEdges"><path stroke="#0a1424" d="M0 0.5h7M9 0.5h5M16 0.5h6M23 0.5h1M26 0.5h7M0 1.5h1M6 1.5h1M9 1.5h1M11 1.5h1M13 1.5h5M22 1.5h1M26 1.5h1M32 1.5h1M0 2.5h1M2 2.5h3M6 2.5h1M8 2.5h1M10 2.5h2M13 2.5h1M15 2.5h8M26 2.5h1M28 2.5h3M32 2.5h1M0 3.5h1M2 3.5h3M6 3.5h1M8 3.5h1M10 3.5h3M14 3.5h3M20 3.5h1M23 3.5h2M26 3.5h1M28 3.5h3M32 3.5h1M0 4.5h1M2 4.5h3M6 4.5h1M8 4.5h2M12 4.5h2M15 4.5h1M17 4.5h2M21 4.5h1M23 4.5h1M26 4.5h1M28 4.5h3M32 4.5h1M0 5.5h1M6 5.5h1M8 5.5h3M13 5.5h5M20 5.5h2M26 5.5h1M32 5.5h1M0 6.5h7M8 6.5h1M10 6.5h1M12 6.5h1M14 6.5h1M16 6.5h1M18 6.5h1M20 6.5h1M22 6.5h1M24 6.5h1M26 6.5h7M8 7.5h3M15 7.5h1M21 7.5h3M0 8.5h1M2 8.5h5M10 8.5h2M13 8.5h3M17 8.5h1M22 8.5h3M26 8.5h5M0 9.5h2M3 9.5h3M7 9.5h1M10 9.5h1M12 9.5h1M16 9.5h1M19 9.5h2M23 9.5h2M26 9.5h2M29 9.5h2M32 9.5h1M0 10.5h1M3 10.5h2M6 10.5h1M8 10.5h2M12 10.5h1M15 10.5h1M18 10.5h1M22 10.5h1M28 10.5h1M30 10.5h1M0 11.5h2M3 11.5h1M5 11.5h1M10 11.5h2M14 11.5h1M20 11.5h3M25 11.5h2M28 11.5h3M32 11.5h1M3 12.5h2M6 12.5h1M9 12.5h4M15 12.5h1M18 12.5h1M21 12.5h1M24 12.5h2M27 12.5h3M1 13.5h4M7 13.5h2M12 13.5h5M20 13.5h1M23 13.5h1M26 13.5h1M29 13.5h1M31 13.5h2M6 14.5h2M12 14.5h1M17 14.5h3M21 14.5h1M24 14.5h3M28 14.5h1M31 14.5h1M1 15.5h2M4 15.5h2M7 15.5h2M10 15.5h4M16 15.5h1M18 15.5h5M25 15.5h2M28 15.5h3M5 16.5h2M9 16.5h1M11 16.5h1M13 16.5h1M16 16.5h2M19 16.5h2M23 16.5h3M27 16.5h2M32 16.5h1M0 17.5h1M2 17.5h1M5 17.5h1M7 17.5h4M13 17.5h1M16 17.5h5M23 17.5h1M26 17.5h2M29 17.5h4M0 18.5h1M3 18.5h8M12 18.5h1M15 18.5h1M17 18.5h1M20 18.5h1M22 18.5h1M27 18.5h2M30 18.5h2M0 19.5h2M4 19.5h1M7 19.5h1M9 19.5h2M13 19.5h1M16 19.5h3M25 19.5h1M27 19.5h5M1 20.5h2M4 20.5h3M8 20.5h2M12 20.5h1M14 20.5h1M16 20.5h1M20 20.5h6M27 20.5h3M31 20.5h1M0 21.5h1M2 21.5h1M4 21.5h1M7 21.5h1M9 21.5h1M13 21.5h1M15 21.5h1M17 21.5h2M23 21.5h1M25 21.5h3M30 21.5h1M32 21.5h1M0 22.5h1M2 22.5h1M4 22.5h3M11 22.5h1M15 22.5h2M20 22.5h3M26 22.5h1M29 22.5h1M31 22.5h1M0 23.5h1M2 23.5h1M4 23.5h1M8 23.5h4M15 23.5h1M21 23.5h2M24 23.5h3M28 23.5h3M32 23.5h1M0 24.5h1M2 24.5h1M6 24.5h3M11 24.5h2M15 24.5h1M17 24.5h2M22 24.5h1M24 24.5h5M31 24.5h2M8 25.5h2M11 25.5h1M14 25.5h1M16 25.5h1M18 25.5h5M24 25.5h1M28 25.5h1M30 25.5h1M32 25.5h1M0 26.5h7M12 26.5h5M18 26.5h1M21 26.5h1M23 26.5h2M26 26.5h1M28 26.5h1M30 26.5h2M0 27.5h1M6 27.5h1M8 27.5h2M12 27.5h1M14 27.5h1M16 27.5h1M20 27.5h5M28 27.5h3M0 28.5h1M2 28.5h3M6 28.5h1M8 28.5h2M13 28.5h1M18 28.5h2M21 28.5h1M24 28.5h6M31 28.5h1M0 29.5h1M2 29.5h3M6 29.5h1M8 29.5h1M10 29.5h8M20 29.5h6M28 29.5h2M32 29.5h1M0 30.5h1M2 30.5h3M6 30.5h1M8 30.5h1M10 30.5h3M17 30.5h1M19 30.5h1M21 30.5h1M23 30.5h2M26 30.5h2M29 30.5h1M0 31.5h1M6 31.5h1M10 31.5h1M12 31.5h1M14 31.5h1M16 31.5h1M18 31.5h4M25 31.5h1M28 31.5h3M0 32.5h7M8 32.5h2M11 32.5h1M13 32.5h2M17 32.5h1M19 32.5h1M22 32.5h3M27 32.5h1M31 32.5h1"/></svg></div>
+      <div class="s12-cta__txt">
+        <span class="mono">Откройте каталог агентов</span>
+        <b class="s12-url">keme-ai-platform.onrender.com</b>
+        <button class="s12-open" data-interactive onclick="window.open('https://keme-ai-platform.onrender.com/catalog/', '_blank', 'noopener')">Открыть каталог <span>↗</span></button>
+      </div>
+    </div>
+    <i class="s12-line"></i>`,
+    build(api, tl) {
+      const { q, qa, mark: M } = api;
+      const word = api.split(q('.s12-word'), 'chars', { mask: 'chars' });
+      tl.fromTo('.s12-spot', { opacity: 0, scale: 0.6 }, { opacity: 1, scale: 1, duration: 1.6, ease: 'power2.out' }, 0)
+        .fromTo('.s12-horizon', { opacity: 0, yPercent: 30 }, { opacity: 1, yPercent: 0, duration: 1.8, ease: 'cine' }, 0.1)
+        .fromTo(M.glow, { opacity: 0, scale: 0.5 }, { opacity: 0.9, scale: 1, duration: 1.4, ease: 'power2.out' }, 0.2)
+        .fromTo(qa('.s12-rings i'), { scale: 0.35, opacity: 0.5 }, { scale: 2.6, opacity: 0, duration: 2.4, stagger: 0.3, ease: 'power2.out' }, 0.3)
+        .fromTo(word.chars, { yPercent: 115 }, { yPercent: 0, duration: 1.0, stagger: 0.05, ease: 'expo.out' }, 0.45)
+        .fromTo(qa('.s12-t'), { opacity: 0, y: 16 }, { opacity: 1, y: 0, duration: 0.7, stagger: 0.25, ease: 'power3.out' }, 1.0)
+        .fromTo(q('.s12-cta'), { opacity: 0, y: 24 }, { opacity: 1, y: 0, duration: 0.8, ease: 'power3.out' }, 1.8)
+        .fromTo(q('.s12-line'), { scaleX: 0, opacity: 0 }, { scaleX: 1, opacity: 1, duration: 1.2, ease: 'expo.inOut' }, 1.9);
+      api.ambient(() => {
+        const t = gsap.timeline({ repeat: -1, delay: 1 });
+        t.fromTo(qa('.s12-rings i'), { scale: 0.35, opacity: 0.3 }, { scale: 2.6, opacity: 0, duration: 4.5, stagger: 1.5, ease: 'power1.out' });
+        const b = gsap.to(M.glow, { opacity: 0.6, scale: 0.92, duration: 3.2, yoyo: true, repeat: -1, ease: 'sine.inOut' });
+        return { kill() { t.kill(); b.kill(); } };
+      });
+    },
+  });
+
   /* ------------------------------------------------------------ order */
   const patch = (id, find, repl) => { const d = K.lib[id]; if (d) d.html = d.html.split(find).join(repl); };
   patch('intro', 'ИИ-агенты для вашего бизнеса', 'Маркетплейс ИИ-агентов: разработчики публикуют, бизнес подключает');
@@ -3612,10 +3696,10 @@ window.KEME_PITCH = {
     { id: 'market-size' },
     { id: 'competitors' },
     { id: 'model' },
-    { id: 'traction' },
+    { id: 'future', title: 'Будущее', speed: 0.7 },   // slow motion
     { id: 'reviews' },
     { id: 'bizplan' },
-    { id: 'closing' },
+    { id: 'finale', auto: true },
     // скрытые слайды для вопросов жюри (клавиша Q)
     { id: 'qa-competitors', qa: true },
     { id: 'qa-coldstart', qa: true },
@@ -3625,7 +3709,6 @@ window.KEME_PITCH = {
     { id: 'devs', qa: true, speed: 2, title: 'Q&A · Путь разработчика' },
     { id: 'tech', qa: true, speed: 2, title: 'Q&A · Архитектура' },
     { id: 'intel', qa: true, speed: 2, title: 'Q&A · Ответ с источником' },
-    { id: 'future', qa: true, speed: 2, title: 'Q&A · Видение экосистемы' },
   ];
   const CLS = { intro: 's01', problem: 's02', solution: 's03', market: 's05', action: 's06', agents: 's07', devs: 's08', tech: 's09', intel: 's10', future: 's11' };
   K.defs = ORDER.map((o) => {
